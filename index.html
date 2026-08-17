@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Friends of Finance — Member CRM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">F</div>
+      <div><strong>Friends of Finance</strong><span>Member CRM</span></div>
+    </div>
+    <nav>
+      <button class="nav-btn active" data-view="dashboard">⌂ <span>Overview</span></button>
+      <button class="nav-btn" data-view="members">♙ <span>Members</span></button>
+      <button class="nav-btn" data-view="new">✦ <span>New Members</span></button>
+      <button class="nav-btn" data-view="active">↗ <span>Highly Active</span></button>
+      <button class="nav-btn" data-view="risk">⚠ <span>At Risk / Dormant</span></button>
+      <button class="nav-btn" data-view="help">? <span>Help & Rules</span></button>
+    </nav>
+    <div class="sidebar-note">
+      <small>Community principle</small>
+      <p>Real finance work. Shared openly.</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">MEMBER OPERATIONS</div>
+        <h1 id="pageTitle">Community Overview</h1>
+      </div>
+      <div class="top-actions">
+        <button class="btn secondary" id="resetBtn">Reset Demo Data</button>
+        <button class="btn primary" id="addMemberBtn">+ Add Member</button>
+      </div>
+    </header>
+
+    <section id="app"></section>
+  </main>
+
+  <div class="modal-backdrop" id="memberModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="memberModalTitle">Add Member</h2>
+        <button class="icon-btn" data-close="memberModal">×</button>
+      </div>
+      <form id="memberForm">
+        <input type="hidden" id="memberId">
+        <div class="form-grid">
+          <label>Full name<input id="name" required></label>
+          <label>Role<input id="role" required></label>
+          <label>Company<input id="company" required></label>
+          <label>Email<input id="email" type="email" required></label>
+          <label>Location<input id="location" required></label>
+          <label>Owner<select id="owner"></select></label>
+          <label>Joined date<input id="joined" type="date" required></label>
+          <label>Last activity<input id="lastActivity" type="date" required></label>
+          <label>Next action<input id="nextAction" placeholder="e.g. Invite to treasury discussion"></label>
+          <label>Status<select id="status">
+            <option>Newly Joined</option><option>Active</option><option>Highly Active</option><option>At Risk</option><option>Dormant</option>
+          </select></label>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn secondary" data-close="memberModal">Cancel</button>
+          <button class="btn primary" type="submit">Save Member</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal large">
+      <div class="modal-head">
+        <div>
+          <h2 id="detailName">Member</h2>
+          <p id="detailSub" class="muted"></p>
+        </div>
+        <button class="icon-btn" data-close="detailModal">×</button>
+      </div>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

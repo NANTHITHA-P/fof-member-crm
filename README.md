@@ -1,6 +1,5 @@
 # Friends of Finance — Member CRM
 
-A submission-ready static CRM prototype for Task 3.
 
 ## Features
 - Dashboard with member KPIs and engagement health
